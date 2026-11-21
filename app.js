@@ -11,7 +11,7 @@ const SHIP_FREE_FROM = 60;   // da questa spesa in su la spedizione è gratuita 
 /* Iscrizione alle novità: finché restano vuoti, la sezione non compare.
    WHATSAPP_CHANNEL = link del canale WhatsApp (https://whatsapp.com/channel/…)
    NEWSLETTER_URL   = indirizzo "action" del modulo Brevo (https://…sibforms.com/serve/…) */
-const WHATSAPP_CHANNEL = '';
+const WHATSAPP_CHANNEL = 'https://whatsapp.com/channel/0029VbEAjhD2P59dLPbRUC3W';
 const NEWSLETTER_URL = '';
 const SW = { Bianca: '#f5f5f2', Nera: '#151515', Rossa: '#d0201a', Blu: '#1d3f8f', Arancio: '#f07d1a', Grigia: '#8a8a88', Nero: '#151515', 'Grigio melange': '#6f6d6a' };
 const GUIDE = {
