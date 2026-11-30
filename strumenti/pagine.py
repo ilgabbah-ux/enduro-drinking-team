@@ -20,7 +20,7 @@ head = src[:src.index('const eur =')]
 data = json.loads(subprocess.run(['node', '-e', head + ';console.log(JSON.stringify({P:PRODUCTS,G:GUIDE,FREE:SHIP_FREE_FROM,S:SHIP_SMALL,F:SHIP_FULL}))'],
                                  capture_output=True, text=True, check=True).stdout)
 P, GUIDE, FREE = data['P'], data['G'], data['FREE']
-CAT = {'gara': 'Da gara', 'wear': 'Da indossare', '4x4': '4x4', 'small': 'Adesivi e piccoli'}
+CAT = {'gara': 'Da gara', 'wear': 'Da indossare', '4x4': '4x4', 'small': 'Adesivi e piccoli', 'regalo': 'Buono regalo'}
 e = lambda s: html.escape(str(s), quote=True)
 eur = lambda n: ('%.2f' % n).replace('.', ',') + ' €'
 url = lambda p: f"{SITE}p/{p['id']}/"
@@ -91,8 +91,8 @@ def sizes(p):
 def page(p):
     imgs = p.get('imgs') or [p['img']]
     custom = p.get('nome') or p.get('numero')
-    ship = ('2 € in busta se ordini solo adesivi e piccoli, 7 € con corriere se c\'è anche un capo' if p.get('small') else '7 € con corriere in tutta Italia')
-    if FREE: ship += f'. Gratuita sopra i {FREE} € di spesa'
+    ship = 'niente spedizione: arriva via email in 24 ore' if p.get('digital') else ('2 € in busta se ordini solo adesivi e piccoli, 7 € con corriere se c\'è anche un capo' if p.get('small') else '7 € con corriere in tutta Italia')
+    if FREE and not p.get('digital'): ship += f'. Gratuita sopra i {FREE} € di spesa'
     li = []
     if p.get('colors'): li.append(('Colori', ', '.join(p['colors']).lower()))
     if sizes(p): li.append(('Taglie', sizes(p) + ' Nella scheda trovi la guida con le misure in centimetri.'))

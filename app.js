@@ -13,6 +13,11 @@ const SHIP_FREE_FROM = 60;   // da questa spesa in su la spedizione è gratuita 
    NEWSLETTER_URL   = indirizzo "action" del modulo Brevo (https://…sibforms.com/serve/…) */
 const WHATSAPP_CHANNEL = 'https://whatsapp.com/channel/0029VbEAjhD2P59dLPbRUC3W';
 const NEWSLETTER_URL = '';
+/* Natale: fascia in alto e sezione "Regali sotto l'albero".
+   Fino a NATALE_ENTRO compreso: "ordina entro…". Poi, fino al 24/12: si spinge il buono regalo (arriva via email).
+   Dal 25/12 tutto sparisce da solo. Per spegnere subito: NATALE_ENTRO = ''. */
+const NATALE_ENTRO = '2026-12-15';
+const NATALE_FINE = '2026-12-25';
 const SW = { Bianca: '#f5f5f2', Nera: '#151515', Rossa: '#d0201a', Blu: '#1d3f8f', Arancio: '#f07d1a', Grigia: '#8a8a88', Nero: '#151515', 'Grigio melange': '#6f6d6a' };
 const GUIDE = {
   tee: { def: 'L', head: ['Taglia', 'Lunghezza', 'Larghezza'], rows: [['S', 70, 50], ['M', 72, 53], ['L', 74, 56], ['XL', 76, 59], ['XXL', 78, 62], ['3XL', 80, 65], ['4XL', 82, 68], ['5XL', 84, 71]], note: 'Misure della maglia stesa, in cm. Confrontale con una t-shirt che ti va bene.' },
@@ -45,7 +50,7 @@ const PRODUCTS = [
   { id: 'maglia-gara', guide: 'maglia', cat: 'gara', name: 'Maglia da gara EDT', note: 'Enduro Drinking Team davanti, il cinghiale e il tuo nome sulla schiena.', price: 30, img: 'img/s/maglia-gara2.jpg', imgs: ['img/s/maglia-gara2.jpg', 'img/x/maglia-fronte.jpg'], sizes: true, nome: true, numero: true },
   { id: 'pantalone-gara', guide: 'pant', cat: 'gara', name: 'Pantalone da gara EDT', note: 'Il pantalone del completo, con i cinghiali sulle cosce. Venduto da solo.', price: 110, img: 'img/x/pantalone-dettaglio.jpg', pos: '50% 40%', sizes: true },
 
-  { id: 'endurista-semplice', guide: 'tee', cat: 'wear', name: 'Sono un endurista semplice', note: 'La t-shirt più onesta del Piemonte: scudetto EDT sulla manica e il tuo nome sulla schiena.', price: 18, img: 'img/p/endurista-svetlana.jpg', imgs: ['img/p/endurista-svetlana.jpg', 'img/p/endurista-mockup.jpg', 'img/x/endurista-birra.jpg'], sizes: true, colorImgs: { Bianca: 'img/p/endurista-svetlana.jpg', Nera: 'img/c/endurista-nera.jpg', Rossa: 'img/c/endurista-rossa.jpg', Blu: 'img/c/endurista-blu.jpg', Arancio: 'img/c/endurista-arancio.jpg' }, colors: ['Bianca', 'Nera', 'Rossa', 'Blu', 'Arancio'], nome: true, tag: 'Best seller' },
+  { id: 'endurista-semplice', guide: 'tee', cat: 'wear', name: 'Sono un endurista semplice', note: 'La t-shirt più onesta del Piemonte: scudetto EDT sulla manica e il tuo nome sulla schiena.', price: 18, img: 'img/p/endurista-svetlana.jpg', imgs: ['img/p/endurista-svetlana.jpg', 'img/x/endurista-vera.jpg', 'img/p/endurista-mockup.jpg', 'img/x/endurista-birra.jpg'], sizes: true, colorImgs: { Bianca: 'img/p/endurista-svetlana.jpg', Nera: 'img/c/endurista-nera.jpg', Rossa: 'img/c/endurista-rossa.jpg', Blu: 'img/c/endurista-blu.jpg', Arancio: 'img/c/endurista-arancio.jpg' }, colors: ['Bianca', 'Nera', 'Rossa', 'Blu', 'Arancio'], nome: true, tag: 'Best seller' },
   { id: 'felpa-edt', guide: 'felpa', cat: 'wear', name: 'Felpa EDT con nome', note: 'Zip e cappuccio, il tuo nome sul petto.', price: 25, img: 'img/s/felpa.jpg', imgs: ['img/s/felpa.jpg', 'img/p/felpa-e-d-t.jpg', 'img/x/felpa-falo.jpg'], sizes: true, colorImgs: { Nera: 'img/s/felpa.jpg', Grigia: 'img/c/felpa-grigia.jpg' }, colors: ['Nera', 'Grigia'], nome: true },
   { id: 't-shirt-gev', guide: 'tee', cat: 'wear', name: 'T-shirt GEV', note: 'Cinque stelle e il tuo nome.', price: 18, img: 'img/s/gev.jpg', imgs: ['img/s/gev.jpg', 'img/x/gev-dettaglio.jpg'], sizes: true, colorImgs: { Nera: 'img/s/gev.jpg', Bianca: 'img/c/gev-bianca.jpg', Rossa: 'img/c/gev-rossa.jpg', Blu: 'img/c/gev-blu.jpg', Arancio: 'img/c/gev-arancio.jpg' }, colors: ['Nera', 'Bianca', 'Rossa', 'Blu', 'Arancio'], nome: true },
   { id: 'fuck-the-gev', guide: 'tee', cat: 'wear', name: 'Fuck the GEV', note: 'Il cinghiale anti-GEV. Per chi ha capito.', price: 18, img: 'img/s/fuckgev.jpg', imgs: ['img/s/fuckgev.jpg', 'img/p/fuck-the-gev-2026.jpg', 'img/x/fuckgev-fango.jpg'], sizes: true, colorImgs: { Nera: 'img/s/fuckgev.jpg', Bianca: 'img/c/fuckgev-bianca.jpg', Rossa: 'img/c/fuckgev-rossa.jpg', Blu: 'img/c/fuckgev-blu.jpg', Arancio: 'img/c/fuckgev-arancio.jpg' }, colors: ['Nera', 'Bianca', 'Rossa', 'Blu', 'Arancio'] },
@@ -76,6 +81,7 @@ const PRODUCTS = [
   { id: 'calamita-stemma', cat: 'small', name: 'Calamita stemma EDT', note: '65 × 76 mm.', price: 1.5, img: 'img/s/c-calamita-stemma.jpg', imgs: ['img/s/c-calamita-stemma.jpg', 'img/s/adesivi.jpg'], small: true },
   { id: 'calamita-edt', cat: 'small', name: 'Calamita EDT', note: '8 × 8 cm.', price: 1.5, img: 'img/s/c-calamita.jpg', imgs: ['img/s/c-calamita.jpg', 'img/s/adesivi.jpg'], small: true },
   { id: 'spilla-classica', cat: 'small', name: 'Spilla EDT classica', note: '3 × 3 cm.', price: 1.5, img: 'img/s/c-spilla.jpg', imgs: ['img/s/c-spilla.jpg', 'img/s/adesivi.jpg'], small: true },
+  { id: 'buono-regalo', cat: 'regalo', name: 'Buono regalo EDT', note: 'Per chi non sai la taglia. Da 20, 30 o 50 €, vale 12 mesi su tutto lo shop e arriva via email in 24 ore: niente spedizione.', price: 20, vals: [20, 30, 50], digital: true, img: 'img/x/buono-regalo.jpg', imgs: ['img/x/buono-regalo.jpg', 'img/x/natale.jpg'], tag: 'Natale' },
   { id: 'spilla-piemonte', cat: 'small', name: 'Spilla Enduro Piemonte', note: '4 × 4 cm.', price: 1.5, img: 'img/s/q-spilla-piemonte.jpg', imgs: ['img/s/q-spilla-piemonte.jpg', 'img/x/spilla-piemonte.jpg'], small: true },
 ];
 
@@ -98,12 +104,17 @@ const save = () => { try { localStorage.setItem('edt-cart', JSON.stringify(cart)
 const byId = id => PRODUCTS.find(p => p.id === id);
 const imgFor = (p, color) => (color && p.colorImgs && p.colorImgs[color.charAt(0) + color.slice(1).toLowerCase()]) || p.img;
 
+const unit = l => l.val || byId(l.id).price;   // il buono regalo ha il prezzo scelto
+const priceLabel = p => p.vals ? 'da ' + eur(Math.min(...p.vals)) : eur(p.price);
 function totals() {
-  const sub = cart.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
-  const onlySmall = cart.length > 0 && cart.every(l => byId(l.id).small);
-  const free = cart.length > 0 && SHIP_FREE_FROM > 0 && sub >= SHIP_FREE_FROM;
-  const ship = cart.length === 0 || free ? 0 : onlySmall ? SHIP_SMALL : SHIP_FULL;
-  return { sub, ship, tot: Math.round((sub + ship) * 100) / 100, onlySmall, free };
+  const sub = cart.reduce((s, l) => s + unit(l) * l.qty, 0);
+  const phys = cart.filter(l => !byId(l.id).digital);   // il buono non si spedisce
+  const onlyDigital = cart.length > 0 && !phys.length;
+  const onlySmall = phys.length > 0 && phys.every(l => byId(l.id).small);
+  const merce = phys.reduce((s, l) => s + unit(l) * l.qty, 0);   // la soglia della spedizione gratuita conta solo la merce
+  const free = phys.length > 0 && SHIP_FREE_FROM > 0 && merce >= SHIP_FREE_FROM;
+  const ship = !phys.length || free ? 0 : onlySmall ? SHIP_SMALL : SHIP_FULL;
+  return { sub, merce, ship, tot: Math.round((sub + ship) * 100) / 100, onlySmall, onlyDigital, free };
 }
 
 /* ---------- shop ---------- */
@@ -123,16 +134,17 @@ const GROUPS = [
   { id: 'gara', title: 'Da gara', sub: 'La linea di Katiusha. Completo, maglia e pantalone con il tuo nome e il tuo numero.' },
   { id: 'wear', title: 'Da indossare', sub: 'La linea di Svetlana. T-shirt, felpe e berretti per quando scendi dalla moto.' },
   { id: '4x4', title: '4x4', sub: 'La linea di Irina. Per chi gira su quattro ruote.' },
+  { id: 'regalo', title: 'Buono regalo', sub: 'Il regalo che non sbaglia la taglia. Arriva via email, niente spedizione.' },
   { id: 'small', title: 'Adesivi e piccoli', sub: 'Da 1 €, oppure cinque a 4 € con il kit. Arrivano in busta con 2 € di spedizione.' },
 ];
 function cardHtml(p, i) {
   return `
     <article class="card rv${p.small ? ' card--small' : ''}" style="--d:${(i % 4) * 60}ms">
-      <button class="card__hit" type="button" data-open="${p.id}" aria-label="Scegli ${esc(p.name)}, ${eur(p.price)}">
+      <button class="card__hit" type="button" data-open="${p.id}" aria-label="Scegli ${esc(p.name)}, ${priceLabel(p)}">
         <div class="card__media">
           <div class="card__img">${p.img ? `<img loading="lazy" decoding="async" src="${p.img}" alt="${esc(p.name)}" loading="lazy"${p.pos ? ` style="object-position:${p.pos}"` : ''}>` : placeholder(p)}${alt(p) ? `<img class="alt" src="${alt(p)}" alt="" loading="lazy">` : ''}</div>
           ${p.tag ? `<span class="card__tag">${p.tag}</span>` : ''}
-          <p class="card__price">${eur(p.price)}</p>
+          <p class="card__price">${priceLabel(p)}</p>
         </div>
         <div class="card__info">
           <h3 class="card__name">${esc(p.name)}</h3>
@@ -225,13 +237,16 @@ function openProduct(id) {
   $('#pd-media').innerHTML = imgs.length ? `<img id="pd-main" src="${imgs[0]}" alt="${esc(p.name)}">` +
     (imgs.length > 1 ? `<div class="thumbs">${imgs.map((s, i) => `<button type="button" data-img="${s}" aria-label="Foto ${i + 1}" aria-pressed="${!i}"><img loading="lazy" decoding="async" src="${s}" alt=""></button>`).join('')}</div>` : '') : placeholder(p);
   $('#pd-name').textContent = p.name;
-  $('#pd-price').textContent = eur(p.price);
+  $('#pd-price').textContent = priceLabel(p);
   $('#pd-note').textContent = p.note;
   let f = '';
   if (p.colors) f += `<fieldset class="opt"><legend>Colore</legend><div class="seg">${p.colors.map((c, i) =>
     `<label><input type="radio" name="color" value="${c}" ${i ? '' : 'checked'}><span><i class="sw" style="background:${SW[c] || '#888'}"></i>${c}</span></label>`).join('')}</div></fieldset>`;
   if (p.sizes && p.guide === 'tee') f += `<fieldset class="opt"><legend>Modello</legend><div class="seg">${['Uomo', 'Donna'].map((m, i) =>
     `<label><input type="radio" name="model" value="${m}" ${i ? '' : 'checked'}><span>${m}</span></label>`).join('')}</div></fieldset>`;
+  if (p.vals) f += `<fieldset class="opt"><legend>Valore del buono</legend><div class="seg">${p.vals.map((v, i) =>
+    `<label><input type="radio" name="val" value="${v}" ${i === 1 ? 'checked' : ''}><span>${eur(v)}</span></label>`).join('')}</div></fieldset>
+    <label class="field"><span>A chi lo regali <small>(facoltativo, lo scriviamo sul buono)</small></span><input name="dest" maxlength="24" placeholder="Es. MIRCO" autocomplete="off"></label>`;
   if (p.sizes) f += `<div id="pd-size">${sizesHtml(p, 'Uomo')}</div>`;
   if (p.pick) f += `<fieldset class="opt pick"><legend>Scegli ${p.pick} adesivi <b id="pd-pick-n">0 di ${p.pick}</b></legend><div class="pick__grid">${PRODUCTS.filter(x => x.kit).map(x =>
     `<label><input type="checkbox" name="pick" value="${esc(x.kit)}"><span><img loading="lazy" decoding="async" src="${x.img}" alt=""><em>${esc(x.kit)}</em></span></label>`).join('')}</div></fieldset>`;
@@ -239,7 +254,7 @@ function openProduct(id) {
   if (p.numero) f += `<label class="field"><span>Numero</span><input name="numero" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" placeholder="Es. 14" required></label>`;
   f += `<div class="field field--qty"><span id="pd-qty-l">Quantità</span><div class="qty"><button type="button" data-q="-1" aria-label="Uno in meno">−</button><input name="qty" type="number" min="1" max="50" value="1" required aria-labelledby="pd-qty-l"><button type="button" data-q="1" aria-label="Uno in più">+</button></div></div>`;
   $('#pd-fields').innerHTML = f;
-  $('#pd-ship').textContent = (p.small ? 'Spedizione 2 € in busta, se ordini solo adesivi e piccoli.' : 'Spedizione 7 € in tutta Italia.') +
+  $('#pd-ship').textContent = p.digital ? 'Niente spedizione: entro 24 ore dal pagamento ti mandiamo il buono via email, pronto da stampare o da girare. Vale 12 mesi su tutto lo shop.' : (p.small ? 'Spedizione 2 € in busta, se ordini solo adesivi e piccoli.' : 'Spedizione 7 € in tutta Italia.') +
     (SHIP_FREE_FROM ? ` Gratuita sopra i ${SHIP_FREE_FROM} € di spesa.` : '') + ' Spediamo in 3-4 giorni.' + (p.nome || p.numero ? ' Prodotto personalizzato: non si può rendere.' : '');
   pdTotal();
   history.replaceState(null, '', '#p=' + p.id);
@@ -255,8 +270,9 @@ $('#pd-form').addEventListener('submit', e => {
     if (scelti.length !== current.pick) { toast(`Scegli ${current.pick} adesivi: ne hai ${scelti.length}`); const pk = $('#pd-fields .pick'); if (pk) pk.scrollIntoView({ block: 'center' }); return; }
     line.pick = scelti.join(', ');
   }
-  ['color', 'model', 'size', 'size2', 'nome', 'numero'].forEach(k => { if (fd.get(k)) line[k] = String(fd.get(k)).trim().toUpperCase(); });
-  const same = cart.find(l => ['id', 'color', 'model', 'size', 'size2', 'nome', 'numero', 'pick'].every(k => l[k] === line[k]));
+  ['color', 'model', 'size', 'size2', 'nome', 'numero', 'dest'].forEach(k => { if (fd.get(k)) line[k] = String(fd.get(k)).trim().toUpperCase(); });
+  if (fd.get('val')) line.val = Number(fd.get('val'));
+  const same = cart.find(l => ['id', 'color', 'model', 'size', 'size2', 'nome', 'numero', 'pick', 'val', 'dest'].every(k => l[k] === line[k]));
   same ? same.qty += line.qty : cart.push(line);
   const flyFrom = $('#pd-main'), flyRect = flyFrom && flyFrom.getBoundingClientRect(), flySrc = flyFrom && flyFrom.src;
   save(); renderCart(); dlg.close();
@@ -266,7 +282,10 @@ $('#pd-form').addEventListener('submit', e => {
 function pdTotal() {
   const q = $('#pd-form [name="qty"]');
   const n = Math.max(1, Math.min(50, parseInt(q && q.value, 10) || 1));
-  $('#pd-tot').textContent = eur(current.price * n);
+  const v = $('#pd-form [name="val"]:checked');
+  const pr = v ? Number(v.value) : current.price;
+  if (v) $('#pd-price').textContent = eur(pr);
+  $('#pd-tot').textContent = eur(pr * n);
 }
 $('#pd-fields').addEventListener('click', e => {
   const b = e.target.closest('[data-q]'); if (!b) return;
@@ -294,6 +313,7 @@ function openFromHash() {
 window.addEventListener('hashchange', openFromHash);
 window.addEventListener('load', () => setTimeout(openFromHash, 400));
 $('#pd-fields').addEventListener('change', e => {
+  if (e.target.name === 'val') { pdTotal(); return; }
   if (e.target.name === 'pick') {
     const box = [...$('#pd-fields').querySelectorAll('[name="pick"]')], n = box.filter(b => b.checked).length;
     if (n > current.pick) { e.target.checked = false; toast(`Ne puoi scegliere ${current.pick}`); return; }
@@ -323,13 +343,13 @@ dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 /* ---------- carrello ---------- */
 const drawer = $('#cart');
 function lineDesc(l) {
-  return [l.color, l.model && `modello ${l.model.toLowerCase()}`, l.size && (l.size2 ? `maglia ${l.size}, pantalone ${l.size2}` : `taglia ${l.size}`), l.nome && `nome ${l.nome}`, l.numero && `n° ${l.numero}`, l.pick].filter(Boolean).join(', ');
+  return [l.color, l.model && `modello ${l.model.toLowerCase()}`, l.size && (l.size2 ? `maglia ${l.size}, pantalone ${l.size2}` : `taglia ${l.size}`), l.nome && `nome ${l.nome}`, l.numero && `n° ${l.numero}`, l.pick, l.val && `valore ${eur(l.val)}`, l.dest && `per ${l.dest}`].filter(Boolean).join(', ');
 }
 function renderCart() {
   const n = cart.reduce((s, l) => s + l.qty, 0);
   $('#cart-count').textContent = n;
   $('#cart-count').hidden = n === 0;
-  const { sub, ship, tot, onlySmall, free } = totals();
+  const { sub, merce, ship, tot, onlySmall, onlyDigital, free } = totals();
   if (!cart.length) {
     $('#cart-lines').innerHTML = `<p class="empty">Il carrello è vuoto. Parti dagli adesivi: costano meno di una birra.</p>`;
   } else {
@@ -340,20 +360,20 @@ function renderCart() {
         <div class="line__txt"><strong>${esc(p.name)}</strong><span>${esc(lineDesc(l))}</span>
           <div class="qty"><button type="button" data-q="${i}" data-d="-1" aria-label="Togli uno">−</button><output>${l.qty}</output><button type="button" data-q="${i}" data-d="1" aria-label="Aggiungi uno">+</button></div>
         </div>
-        <div class="line__price">${eur(p.price * l.qty)}</div>
+        <div class="line__price">${eur(unit(l) * l.qty)}</div>
       </li>`;
     }).join('');
   }
   $('#t-sub').textContent = eur(sub);
   $('#t-ship').textContent = !cart.length ? '—' : free ? 'Gratis' : eur(ship);
-  $('#t-ship-note').textContent = !cart.length ? '' : onlySmall ? 'In busta: solo adesivi, spille, calamite e patch.' : 'Spedizione con corriere.';
+  $('#t-ship-note').textContent = !cart.length ? '' : onlyDigital ? 'Niente spedizione: il buono arriva via email.' : onlySmall ? 'In busta: solo adesivi, spille, calamite e patch.' : 'Spedizione con corriere.';
   const fr = $('#t-free');
   if (fr) {
-    fr.hidden = !cart.length || !SHIP_FREE_FROM;
+    fr.hidden = !cart.length || !SHIP_FREE_FROM || onlyDigital;
     fr.classList.toggle('ok', free);
-    const manca = Math.max(0, SHIP_FREE_FROM - sub);
+    const manca = Math.max(0, SHIP_FREE_FROM - merce);
     fr.innerHTML = free ? `<span>Spedizione gratuita: sopra i ${SHIP_FREE_FROM} € la offre l'EDT.</span>`
-      : `<span>Ti mancano <b>${eur(manca)}</b> per la spedizione gratuita.</span><i><u style="width:${Math.min(100, Math.round(sub / (SHIP_FREE_FROM || 1) * 100))}%"></u></i>`;
+      : `<span>Ti mancano <b>${eur(manca)}</b> per la spedizione gratuita.</span><i><u style="width:${Math.min(100, Math.round(merce / (SHIP_FREE_FROM || 1) * 100))}%"></u></i>`;
   }
   const sfusi = cart.reduce((s, l) => s + (byId(l.id).kit ? l.qty : 0), 0), kh = $('#t-kit');
   if (kh) {
@@ -379,7 +399,7 @@ function orderText(code, f) {
   const { sub, ship, tot } = totals();
   const rows = cart.map(l => {
     const p = byId(l.id);
-    return `- ${l.qty} × ${p.name}${lineDesc(l) ? ` (${lineDesc(l)})` : ''}: ${eur(p.price * l.qty)}`;
+    return `- ${l.qty} × ${p.name}${lineDesc(l) ? ` (${lineDesc(l)})` : ''}: ${eur(unit(l) * l.qty)}`;
   }).join('\n');
   return `ORDINE ${code}\n\n${rows}\n\nSubtotale: ${eur(sub)}\nSpedizione: ${eur(ship)}\nTOTALE: ${eur(tot)}\n\n` +
     `Nome: ${f.nome}\nIndirizzo: ${f.indirizzo}\nTelefono: ${f.telefono}\nEmail: ${f.email}\n` +
@@ -394,7 +414,7 @@ function paypalCart(code, f) {
   cart.forEach((l, i) => {
     const p = byId(l.id), n = i + 1, d = lineDesc(l);
     q.set('item_name_' + n, (p.name + (d ? ` (${d})` : '')).slice(0, 127));
-    q.set('amount_' + n, p.price.toFixed(2));
+    q.set('amount_' + n, unit(l).toFixed(2));
     q.set('quantity_' + n, String(l.qty));
     q.set('shipping_' + n, n === 1 ? ship.toFixed(2) : '0.00');
   });
@@ -477,7 +497,45 @@ function renderNovita() {
   if (wa) { wa.hidden = !WHATSAPP_CHANNEL; wa.href = WHATSAPP_CHANNEL || '#'; }
   if (nl) { nl.hidden = !NEWSLETTER_URL; nl.action = NEWSLETTER_URL || ''; }
 }
-renderChips(); renderVetrina(); renderGrid(); renderCart(); renderNovita();
+/* ---------- Natale ---------- */
+const NATALE = [
+  { id: 'fino10', label: 'Fino a 10 €', test: p => p.price <= 10 && !p.digital },
+  { id: 'fino25', label: 'Fino a 25 €', test: p => p.price > 10 && p.price <= 25 && !p.digital },
+  { id: 'stupire', label: 'Per stupire', test: p => p.price > 25 && !p.digital },
+];
+const NATALE_PICK = ['kit-adesivi-completo', 'adesivo-sanmiti-olo', 'patch-edt', 'endurista-semplice', 'fuck-the-gev', 'felpa-edt', 'berretto-edt', 'cappello-4x4', 'fanqlo-4x4', 'completo-gara', 'maglia-gara', 'cintura-4x4'];
+function natalePhase() {
+  if (!NATALE_ENTRO) return '';
+  const oggi = new Date().toISOString().slice(0, 10);
+  return oggi <= NATALE_ENTRO ? 'entro' : oggi < NATALE_FINE ? 'buono' : '';
+}
+function renderNatale() {
+  const fase = natalePhase(), box = $('#natale'), bar = $('#natale-bar');
+  if (!box) return;
+  if (!fase) { box.hidden = true; if (bar) bar.hidden = true; document.body.classList.remove('xmas'); return; }
+  const g = NATALE_ENTRO.split('-').map(Number);
+  const entro = `${g[2]} ${['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][g[1] - 1]}`;
+  const giorni = Math.ceil((new Date(NATALE_ENTRO + 'T23:59:59') - new Date()) / 864e5);
+  const msg = fase === 'entro'
+    ? `Ordina entro il ${entro} e arriva prima di Natale${giorni <= 7 ? ` · ${giorni === 1 ? 'ultimo giorno' : `mancano ${giorni} giorni`}` : ''}`
+    : 'Troppo tardi per la spedizione? Il buono regalo arriva via email in 24 ore';
+  if (bar) { bar.hidden = false; $('#natale-bar-t').textContent = msg; }
+  document.body.classList.add('xmas');
+  box.hidden = false;
+  $('#natale-msg').textContent = msg + '.';
+  const tabs = $('#natale-tabs'), list = $('#natale-list');
+  const show = id => {
+    const t = NATALE.find(x => x.id === id);
+    const prods = NATALE_PICK.map(byId).filter(p => p && t.test(p));
+    list.innerHTML = [byId('buono-regalo'), ...prods].map(cardHtml).join('');
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === id));
+    if (window.revealAll) revealAll();
+  };
+  tabs.innerHTML = NATALE.map(t => `<button class="chip" type="button" data-t="${t.id}">${t.label}</button>`).join('');
+  tabs.onclick = e => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); };
+  show('fino25');
+}
+renderChips(); renderVetrina(); renderGrid(); renderCart(); renderNovita(); renderNatale();
 
 /* header pieno quando si scorre */
 const topBar = $('.top');
