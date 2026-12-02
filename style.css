@@ -1189,3 +1189,11 @@ html:has(body.xmas) { scroll-padding-top: 112px; }
   .natale__list { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); padding: 6px 28px 28px; }
 }
 .natale .natale__tabs { position: static; background: none; box-shadow: none; border: 0; margin: 6px 0 0; padding: 0; backdrop-filter: none; }
+
+/* ---------- carrello: aggiungi anche ---------- */
+.upsell { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; margin: 4px 0 14px; padding: 10px 12px; border: 2px dashed var(--birra); border-radius: 14px; background: rgba(247,181,0,.08); }
+.upsell img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; }
+.upsell small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #b3110a; }
+.upsell strong { display: block; font-size: .95rem; line-height: 1.2; }
+.upsell span { display: block; font-size: .82rem; opacity: .8; line-height: 1.3; }
+.upsell button { padding: 9px 14px; border: 0; border-radius: 999px; background: var(--birra); color: #0f0d0b; font: 800 .88rem/1 var(--body); cursor: pointer; }

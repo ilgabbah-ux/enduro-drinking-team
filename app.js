@@ -380,9 +380,39 @@ function renderCart() {
     kh.hidden = sfusi < 5;
     if (sfusi >= 5) kh.innerHTML = `Hai ${sfusi} adesivi da 1 €: con il kit ne prendi cinque a 4 €. <button type="button" data-open="kit-5-adesivi">Vedi il kit</button>`;
   }
+  renderUpsell({ merce, free, onlySmall, onlyDigital });
   $('#t-tot').textContent = eur(tot);
   $('#checkout').hidden = !cart.length;
 }
+/* "Aggiungi anche": un pezzo piccolo, senza opzioni, che si aggiunge con un tocco.
+   Se mancano pochi euro alla spedizione gratuita propone quello che la fa scattare. */
+const UPSELL = {
+  'adesivo-sanmiti-olo': 'Il Protettore dell\'EDT sul parafango: male non fa.',
+  'calamita-edt': 'Per il frigo delle birre.',
+  'kit-adesivi-completo': 'Tutti e nove gli adesivi: ne risparmi 2 €.',
+  'patch-edt': 'Da cucire sullo zaino o sulla giacca.',
+};
+function renderUpsell({ merce, free, onlySmall, onlyDigital }) {
+  const box = $('#t-up'); if (!box) return;
+  const inCart = id => cart.some(l => l.id === id);
+  let p = null, why = '';
+  if (cart.length && !onlyDigital) {
+    const manca = SHIP_FREE_FROM - merce;
+    if (SHIP_FREE_FROM && !free && !onlySmall && manca > 0 && manca <= 12) {
+      p = Object.keys(UPSELL).map(byId).filter(x => x.price >= manca && !inCart(x.id)).sort((a, b) => a.price - b.price)[0];
+      if (p) why = `Con questo arrivi a ${SHIP_FREE_FROM} € e i ${eur(SHIP_FULL)} di spedizione non li paghi.`;
+    }
+    if (!p) { p = Object.keys(UPSELL).map(byId).find(x => !inCart(x.id)); if (p) why = UPSELL[p.id]; }
+  }
+  box.hidden = !p;
+  if (p) box.innerHTML = `<img src="${p.img}" alt="" loading="lazy"><div><small>Aggiungi anche</small><strong>${esc(p.name)} · ${eur(p.price)}</strong><span>${why}</span></div><button type="button" data-up="${p.id}">Aggiungi</button>`;
+}
+$('#cart').addEventListener('click', e => {
+  const b = e.target.closest('[data-up]'); if (!b) return;
+  const l = cart.find(x => x.id === b.dataset.up && Object.keys(x).length === 2);
+  if (l) l.qty++; else cart.push({ id: b.dataset.up, qty: 1 });
+  save(); renderCart();
+});
 $('#cart-lines').addEventListener('click', e => {
   const b = e.target.closest('[data-q]'); if (!b) return;
   const l = cart[+b.dataset.q]; l.qty += +b.dataset.d;
