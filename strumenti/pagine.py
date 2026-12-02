@@ -20,6 +20,7 @@ head = src[:src.index('const eur =')]
 data = json.loads(subprocess.run(['node', '-e', head + ';console.log(JSON.stringify({P:PRODUCTS,G:GUIDE,FREE:SHIP_FREE_FROM,S:SHIP_SMALL,F:SHIP_FULL}))'],
                                  capture_output=True, text=True, check=True).stdout)
 P, GUIDE, FREE = data['P'], data['G'], data['FREE']
+SHIP_S, SHIP_F = data['S'], data['F']
 CAT = {'gara': 'Da gara', 'wear': 'Da indossare', '4x4': '4x4', 'small': 'Adesivi e piccoli', 'regalo': 'Buono regalo'}
 e = lambda s: html.escape(str(s), quote=True)
 eur = lambda n: ('%.2f' % n).replace('.', ',') + ' €'
@@ -199,4 +200,20 @@ idx.write_text(s, encoding='utf-8')
 urls = [SITE, SITE + 'condizioni.html', SITE + 'privacy.html'] + [url(p) for p in P]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
-print(len(P), 'prodotti: pagine, anteprime, elenco per Google e sitemap rigenerati')
+# Feed per Google Merchant Center (schede prodotto gratuite su Google Shopping). Il buono regalo resta fuori.
+def item(p):
+    imgs = p.get('imgs') or [p['img']]
+    extra = ''.join(f'    <g:additional_image_link>{SITE}{e(i)}</g:additional_image_link>\n' for i in imgs[1:10])
+    spese = SHIP_S if p.get('small') else SHIP_F
+    return (f'  <item>\n    <g:id>{e(p["id"])}</g:id>\n    <title>{e(p["name"])} · Enduro Drinking Team</title>\n'
+            f'    <description>{e(p.get("note") or p["name"])}</description>\n    <link>{url(p)}</link>\n'
+            f'    <g:image_link>{SITE}{e(imgs[0])}</g:image_link>\n{extra}'
+            f'    <g:price>{p["price"]:.2f} EUR</g:price>\n    <g:availability>in_stock</g:availability>\n    <g:condition>new</g:condition>\n'
+            f'    <g:brand>Enduro Drinking Team</g:brand>\n    <g:identifier_exists>no</g:identifier_exists>\n'
+            f'    <g:product_type>{e(CAT[p["cat"]])}</g:product_type>\n'
+            + ('' if p.get('small') else '    <g:age_group>adult</g:age_group>\n')
+            + f'    <g:shipping><g:country>IT</g:country><g:price>{spese:.2f} EUR</g:price></g:shipping>\n  </item>\n')
+(ROOT / 'feed-google.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n<channel>\n'
+    f'  <title>Enduro Drinking Team · Shop</title>\n  <link>{SITE}</link>\n  <description>Merchandising ufficiale EDT</description>\n'
+    + ''.join(item(p) for p in P if not p.get('digital')) + '</channel>\n</rss>\n', encoding='utf-8')
+print(len(P), 'prodotti: pagine, anteprime, elenco per Google sitemap e feed Google rigenerati')
