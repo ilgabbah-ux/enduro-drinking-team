@@ -231,8 +231,13 @@ function renderVetrina() {
 /* ---------- scheda prodotto ---------- */
 const dlg = $('#product');
 let current = null;
+/* Eventi GoatCounter: schede aperte, aggiunte al carrello, passaggi a PayPal (nessun dato personale). */
+function track(path, title) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {}
+}
 function openProduct(id) {
   const p = current = byId(id);
+  track('scheda-' + id, p.name);
   const imgs = p.imgs || (p.img ? [p.img] : []);
   $('#pd-media').innerHTML = imgs.length ? `<img id="pd-main" src="${imgs[0]}" alt="${esc(p.name)}">` +
     (imgs.length > 1 ? `<div class="thumbs">${imgs.map((s, i) => `<button type="button" data-img="${s}" aria-label="Foto ${i + 1}" aria-pressed="${!i}"><img loading="lazy" decoding="async" src="${s}" alt=""></button>`).join('')}</div>` : '') : placeholder(p);
@@ -274,6 +279,7 @@ $('#pd-form').addEventListener('submit', e => {
   if (fd.get('val')) line.val = Number(fd.get('val'));
   const same = cart.find(l => ['id', 'color', 'model', 'size', 'size2', 'nome', 'numero', 'pick', 'val', 'dest'].every(k => l[k] === line[k]));
   same ? same.qty += line.qty : cart.push(line);
+  track('carrello-' + line.id, byId(line.id).name);
   const flyFrom = $('#pd-main'), flyRect = flyFrom && flyFrom.getBoundingClientRect(), flySrc = flyFrom && flyFrom.src;
   save(); renderCart(); dlg.close();
   flyToCart(flySrc, flyRect);
@@ -411,6 +417,7 @@ $('#cart').addEventListener('click', e => {
   const b = e.target.closest('[data-up]'); if (!b) return;
   const l = cart.find(x => x.id === b.dataset.up && Object.keys(x).length === 2);
   if (l) l.qty++; else cart.push({ id: b.dataset.up, qty: 1 });
+  track('aggiungi-anche-' + b.dataset.up, byId(b.dataset.up).name);
   save(); renderCart();
 });
 $('#cart-lines').addEventListener('click', e => {
@@ -468,6 +475,7 @@ $('#checkout-form').addEventListener('submit', e => {
   $('#done-text').value = body;
   e.target.hidden = true;
   $('#done').hidden = false;
+  track('ordine-' + Math.round(tot) + 'eur', 'Ordine inviato a PayPal');
   $('#done').scrollIntoView({ block: 'start' });
 });
 $('#done-copy').addEventListener('click', async () => {
