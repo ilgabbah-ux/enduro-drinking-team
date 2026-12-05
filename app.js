@@ -93,6 +93,7 @@ const PRODUCTS = [
 
 const CATS = [
   { id: 'all', label: 'Tutto' },
+  { id: 'novita', label: 'Novità' },
   { id: 'wear', label: 'Da indossare' },
   { id: 'gara', label: 'Da gara' },
   { id: '4x4', label: '4x4' },
@@ -125,7 +126,7 @@ function totals() {
 
 /* ---------- shop ---------- */
 let activeCat = 'all';
-const inCat = (p, id) => p.cat === id || (p.also || []).includes(id);
+const inCat = (p, id) => id === 'novita' ? p.tag === 'Novità' : (p.cat === id || (p.also || []).includes(id));
 function renderChips() {
   $('#chips').innerHTML = CATS.map(c => {
     const n = c.id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => inCat(p, c.id)).length;
@@ -137,6 +138,7 @@ function placeholder(p) {
 }
 const alt = p => p.colorImgs ? Object.values(p.colorImgs).find(s => s !== p.img) : (p.imgs && p.imgs[1]);
 const GROUPS = [
+  { id: 'novita', title: 'Novità', sub: 'Appena arrivati: le scarpe EDT e i berretti nuovi, più gli ultimi usciti.' },
   { id: 'gara', title: 'Da gara', sub: 'La linea di Katiusha. Completo, maglia e pantalone con il tuo nome e il tuo numero.' },
   { id: 'wear', title: 'Da indossare', sub: 'La linea di Svetlana. T-shirt, felpe e berretti per quando scendi dalla moto.' },
   { id: '4x4', title: '4x4', sub: 'La linea di Irina. Per chi gira su quattro ruote.' },
@@ -160,11 +162,13 @@ function cardHtml(p, i) {
       </button>
     </article>`;
 }
-const SHORT = { small: 6, wear: matchMedia('(max-width: 759px)').matches ? 6 : 0 };   // nella vista "Tutto" questi gruppi mostrano solo i primi, il resto dietro un pulsante
+const NOVITA_TOP = ['scarpe-edt', 'berretto-4x4-pile', 'berretto-4x4-nero', 'berretto-edt-logo'];   // i più nuovi, in testa al gruppo Novità
+const SHORT = { novita: 4, small: 6, wear: matchMedia('(max-width: 759px)').matches ? 6 : 0 };   // nella vista "Tutto" questi gruppi mostrano solo i primi, il resto dietro un pulsante
 function renderGrid() {
   const groups = GROUPS.filter(g => activeCat === 'all' || g.id === activeCat);
   $('#grid').innerHTML = groups.map(g => {
     const list = PRODUCTS.filter(p => inCat(p, g.id));
+    if (g.id === 'novita') list.sort((a, b) => (NOVITA_TOP.indexOf(a.id) + 1 || 99) - (NOVITA_TOP.indexOf(b.id) + 1 || 99));
     const cut = activeCat === 'all' && SHORT[g.id] && list.length > SHORT[g.id] ? SHORT[g.id] : 0;
     return `<section class="grp grp--${g.id}${cut ? ' grp--short' : ''}" aria-label="${g.title}">
       <header class="grp__head rv"><h3>${g.title}</h3><p>${g.sub}</p><span class="grp__n">${list.length} ${list.length === 1 ? 'articolo' : 'articoli'}</span></header>
@@ -182,6 +186,9 @@ document.addEventListener('click', e => {
 
 /* ---------- vetrina: i pezzi forti in grande ---------- */
 const VETRINA = [
+  { id: 'scarpe-edt', img: 'img/s/scarpe-edt-irina2.jpg', cta: 'Scegli il numero' },
+  { id: 'berretto-4x4-pile', img: 'img/s/berretto-pile-katiusha.jpg', cta: 'Prendilo ora' },
+  { id: 'berretto-4x4-nero', img: 'img/s/berretto-4x4-nero-irina.jpg', cta: 'Prendilo ora' },
   { id: 'completo-gara', img: 'img/x/completo-azione.jpg', cta: 'Scegli taglia, nome e numero' },
   { id: 'endurista-semplice', img: 'img/x/endurista-birra.jpg', cta: 'Scegli colore e taglia' },
   { id: 'fanqlo-trial-team', img: 'img/x/fanqlo-tee.jpg', cta: 'Scegli la taglia' },
