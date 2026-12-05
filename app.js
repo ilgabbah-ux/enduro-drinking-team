@@ -782,6 +782,13 @@ document.querySelectorAll('.fig__pic[data-foto]').forEach(box => {
 /* ---------- apertura in video: parte dopo il caricamento, muta e in loop, e si ferma quando esci dall'apertura ---------- */
 (() => {
   const v = document.querySelector('.hero__vid'); if (!v) return;
+  /* periodo di Natale (body.xmas, vedi renderNatale): le ragazze vestite da Babbo Natale. Dal 25/12 torna da solo lo sfondo normale */
+  if (document.body.classList.contains('xmas')) {
+    const pic = v.parentElement.querySelector('picture'), src = pic && pic.querySelector('source'), img = pic && pic.querySelector('img');
+    if (src) src.srcset = 'img/ai/natale-m.jpg';
+    if (img) { img.src = 'img/ai/natale.jpg'; img.alt = 'Svetlana, Katiusha e Irina vestite da Babbo Natale sulla neve, al tramonto, davanti a una moto da enduro con le lucine e i regali'; }
+    v.dataset.d = 'img/ai/natale.mp4'; v.dataset.m = 'img/ai/natale-m.mp4';
+  }
   if ((navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const go = () => {
     v.src = matchMedia('(max-width: 760px)').matches ? v.dataset.m : v.dataset.d;

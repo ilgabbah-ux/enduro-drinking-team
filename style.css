@@ -1241,3 +1241,7 @@ html:has(body.xmas) { scroll-padding-top: 112px; }
 @media (min-width: 900px) { .tt__in { grid-template-columns: 1fr 1.2fr; gap: 56px; } }
 .x4p__yt { padding: 8px 0 80px; background: #191512; }
 .x4p__yt .x4 { margin-top: 0; }
+
+/* sfondo di Natale (solo con body.xmas) */
+body.xmas .hero__bg, body.xmas .hero__vid { object-position: 78% 30%; }
+@media (max-width: 760px) { body.xmas .hero__bg, body.xmas .hero__vid { object-position: 50% 0%; } }
