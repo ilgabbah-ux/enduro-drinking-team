@@ -593,9 +593,14 @@ function renderHomeNew() {
   const box = $('#home-new'); if (!box) return;
   box.innerHTML = NOVITA_TOP.map(byId).filter(Boolean).map(cardHtml).join('');
 }
+/* pagina 4x4: i prodotti della linea */
+function render4x4() {
+  const box = $('#grid-4x4'); if (!box) return;
+  box.innerHTML = PRODUCTS.filter(p => inCat(p, '4x4')).map(cardHtml).join('');
+}
 /* shop.html#novita-shop apre il filtro Novità */
 if (location.hash === '#novita-shop' && $('#chips')) activeCat = 'novita';
-renderChips(); renderVetrina(); renderGrid(); renderCart(); renderNovita(); renderNatale(); renderHomeNew();
+renderChips(); renderVetrina(); renderGrid(); renderCart(); renderNovita(); renderNatale(); renderHomeNew(); render4x4();
 
 /* header pieno quando si scorre */
 const topBar = $('.top');

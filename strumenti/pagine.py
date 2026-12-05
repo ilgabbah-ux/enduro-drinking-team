@@ -197,7 +197,7 @@ s, n = re.subn(r'(<script type="application/ld\+json" id="ld-prodotti">).*?(</sc
 assert n == 1
 idx.write_text(s, encoding='utf-8')
 
-urls = [SITE, SITE + 'shop.html', SITE + 'team.html', SITE + 'video.html', SITE + 'gioca.html', SITE + 'condizioni.html', SITE + 'privacy.html'] + [url(p) for p in P]
+urls = [SITE, SITE + 'shop.html', SITE + 'team.html', SITE + 'video.html', SITE + 'gioca.html', SITE + '4x4.html', SITE + 'condizioni.html', SITE + 'privacy.html'] + [url(p) for p in P]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
 # Feed per Google Merchant Center (schede prodotto gratuite su Google Shopping). Il buono regalo resta fuori.
