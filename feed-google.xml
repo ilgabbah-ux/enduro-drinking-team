@@ -213,6 +213,40 @@
     <g:shipping><g:country>IT</g:country><g:price>7.00 EUR</g:price></g:shipping>
   </item>
   <item>
+    <g:id>berretto-edt-logo</g:id>
+    <title>Berretto EDT Enduro Drinking Team · Enduro Drinking Team</title>
+    <description>Berretto nero in maglia con risvolto e il logo Enduro Drinking Team con l&#x27;ingranaggio.</description>
+    <link>https://endurodrinkingteam.com/p/berretto-edt-logo/</link>
+    <g:image_link>https://endurodrinkingteam.com/img/s/berretto-edt-logo.jpg</g:image_link>
+    <g:additional_image_link>https://endurodrinkingteam.com/img/x/berretto-edt-logo-vero.jpg</g:additional_image_link>
+    <g:price>15.00 EUR</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:brand>Enduro Drinking Team</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:product_type>Da indossare</g:product_type>
+    <g:age_group>adult</g:age_group>
+    <g:shipping><g:country>IT</g:country><g:price>7.00 EUR</g:price></g:shipping>
+  </item>
+  <item>
+    <g:id>scarpe-edt</g:id>
+    <title>Scarpe EDT · Enduro Drinking Team</title>
+    <description>Sneaker bianche leggere, logo EDT sui lati e il cinghiale vichingo sulla linguetta. Per il dopo-giro, non per il fango.</description>
+    <link>https://endurodrinkingteam.com/p/scarpe-edt/</link>
+    <g:image_link>https://endurodrinkingteam.com/img/s/scarpe-edt.jpg</g:image_link>
+    <g:additional_image_link>https://endurodrinkingteam.com/img/x/scarpe-edt-lato.jpg</g:additional_image_link>
+    <g:additional_image_link>https://endurodrinkingteam.com/img/x/scarpe-edt-piede.jpg</g:additional_image_link>
+    <g:additional_image_link>https://endurodrinkingteam.com/img/x/scarpe-edt-piede2.jpg</g:additional_image_link>
+    <g:price>45.00 EUR</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:brand>Enduro Drinking Team</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:product_type>Da indossare</g:product_type>
+    <g:age_group>adult</g:age_group>
+    <g:shipping><g:country>IT</g:country><g:price>7.00 EUR</g:price></g:shipping>
+  </item>
+  <item>
     <g:id>fanqlo-trial-team</g:id>
     <title>FAN Q LO Trial Team · Enduro Drinking Team</title>
     <description>La Q è una gomma tassellata con dentro la Jeep del Trial Team 4x4. Si capisce al volo.</description>
@@ -252,6 +286,38 @@
     <g:image_link>https://endurodrinkingteam.com/img/s/4x4.jpg</g:image_link>
     <g:additional_image_link>https://endurodrinkingteam.com/img/x/cappello-4x4-vero.jpg</g:additional_image_link>
     <g:price>12.00 EUR</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:brand>Enduro Drinking Team</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:product_type>4x4</g:product_type>
+    <g:age_group>adult</g:age_group>
+    <g:shipping><g:country>IT</g:country><g:price>7.00 EUR</g:price></g:shipping>
+  </item>
+  <item>
+    <g:id>berretto-4x4-nero</g:id>
+    <title>Berretto 4x4 Off-Road nero · Enduro Drinking Team</title>
+    <description>Berretto nero in maglia con risvolto e la patch grande 4x4 Off-Road.</description>
+    <link>https://endurodrinkingteam.com/p/berretto-4x4-nero/</link>
+    <g:image_link>https://endurodrinkingteam.com/img/s/berretto-4x4-nero.jpg</g:image_link>
+    <g:additional_image_link>https://endurodrinkingteam.com/img/x/berretto-4x4-nero-vero.jpg</g:additional_image_link>
+    <g:price>12.00 EUR</g:price>
+    <g:availability>in_stock</g:availability>
+    <g:condition>new</g:condition>
+    <g:brand>Enduro Drinking Team</g:brand>
+    <g:identifier_exists>no</g:identifier_exists>
+    <g:product_type>4x4</g:product_type>
+    <g:age_group>adult</g:age_group>
+    <g:shipping><g:country>IT</g:country><g:price>7.00 EUR</g:price></g:shipping>
+  </item>
+  <item>
+    <g:id>berretto-4x4-pile</g:id>
+    <title>Berretto 4x4 in pile verde · Enduro Drinking Team</title>
+    <description>Pile verde militare, caldo e morbido, con la patch 4x4 Off-Road sul risvolto.</description>
+    <link>https://endurodrinkingteam.com/p/berretto-4x4-pile/</link>
+    <g:image_link>https://endurodrinkingteam.com/img/s/berretto-pile-verde.jpg</g:image_link>
+    <g:additional_image_link>https://endurodrinkingteam.com/img/x/berretto-pile-verde-vero.jpg</g:additional_image_link>
+    <g:price>15.00 EUR</g:price>
     <g:availability>in_stock</g:availability>
     <g:condition>new</g:condition>
     <g:brand>Enduro Drinking Team</g:brand>

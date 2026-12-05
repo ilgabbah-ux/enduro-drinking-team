@@ -27,6 +27,7 @@ const GUIDE = {
   maglia: { def: 'L', head: ['Taglia', 'Larghezza torace'], rows: [['4XS', 35], ['3XS', 42], ['XXS', 45], ['XS', 50], ['S', 52], ['M', 54], ['L', 56], ['XL', 58], ['XXL', 60], ['3XL', 62], ['4XL', 64], ['5XL', 67]], note: 'Larghezza della maglia stesa, da ascella ad ascella, in cm. Se sotto metti la pettorina, prendi una taglia in più.' },
   pant: { def: '48/32', head: ['Taglia ITA/USA', 'Giro vita'], rows: [['40/24', 78], ['42/26', 81], ['44/28', 84], ['46/30', 87], ['48/32', 92], ['50/34', 95], ['52/36', 98], ['54/38', 101], ['56/40', 105]], note: 'Giro vita in cm.' },
   base: { def: 'L', rows: [['S'], ['M'], ['L'], ['XL'], ['XXL'], ['3XL']] },
+  scarpe: { def: '43', rows: [['36'], ['37'], ['38'], ['39'], ['40'], ['41'], ['42'], ['43'], ['44'], ['45'], ['46'], ['47']], msg: 'Numerazione europea. Se sei tra due numeri, scrivici prima di ordinare.' },
 };
 const cm = v => typeof v === 'number' ? String(v).replace('.', ',') : v;
 function sizeBlock(key, name, legend) {
@@ -35,12 +36,13 @@ function sizeBlock(key, name, legend) {
     `<label><input type="radio" name="${name}" value="${r[0]}" ${r[0] === g.def ? 'checked' : ''}><span>${r[0]}</span></label>`).join('')}</div></fieldset>`;
   const tab = g.head ? `<details class="guida"><summary>Guida taglie${legend === 'Taglia' ? '' : ': ' + legend.replace('Taglia ', '')}</summary><table><thead><tr>${g.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${g.rows.map(r =>
     `<tr>${r.map((c, i) => i ? `<td>${cm(c)}</td>` : `<th>${c}</th>`).join('')}</tr>`).join('')}</tbody></table><p>${g.note} Dubbi? Scrivici prima di ordinare.</p></details>`
-    : `<p class="guida-no">Per questa maglia la tabella misure è in arrivo: se hai dubbi sulla taglia, scrivici prima di ordinare.</p>`;
+    : `<p class="guida-no">${g.msg || 'Per questa maglia la tabella misure è in arrivo: se hai dubbi sulla taglia, scrivici prima di ordinare.'}</p>`;
   return seg + tab;
 }
 function sizesHtml(p, model) {
   if (p.guide === 'completo') return sizeBlock('maglia', 'size', 'Taglia maglia') + sizeBlock('pant', 'size2', 'Taglia pantalone');
   if (p.guide === 'tee') return sizeBlock(model === 'Donna' ? 'teeD' : 'tee', 'size', 'Taglia');
+  if (p.guide === 'scarpe') return sizeBlock('scarpe', 'size', 'Numero');
   return sizeBlock(p.guide || 'base', 'size', 'Taglia');
 }
 
@@ -60,10 +62,14 @@ const PRODUCTS = [
   { id: 't-shirt-serial-griller', guide: 'tee', cat: 'wear', name: 'T-shirt Serial Griller', note: 'Dopo il giro, la griglia.', price: 15, img: 'img/s/griller.jpg', imgs: ['img/s/griller.jpg', 'img/p/t-shirt-serial-griller.jpg'], sizes: true, colorImgs: { Nera: 'img/s/griller.jpg', Bianca: 'img/c/griller-bianca.jpg', Rossa: 'img/c/griller-rossa.jpg', Blu: 'img/c/griller-blu.jpg', Arancio: 'img/c/griller-arancio.jpg' }, colors: ['Nera', 'Bianca', 'Rossa', 'Blu', 'Arancio'] },
   { id: 'grembiule', cat: 'wear', name: 'Grembiule Serial Griller', note: 'Taglia unica, anche per chi brucia tutto.', price: 20, img: 'img/s/grembiule.jpg', imgs: ['img/s/grembiule.jpg', 'img/p/grembiule-serial-griller.jpg'] },
   { id: 'berretto-edt', cat: 'wear', name: 'Berretto EDT', note: 'Berretto in maglia con la patch del cinghiale 2026.', price: 20, img: 'img/s/berretto.jpg' },
+  { id: 'berretto-edt-logo', cat: 'wear', name: 'Berretto EDT Enduro Drinking Team', note: 'Berretto nero in maglia con risvolto e il logo Enduro Drinking Team con l\'ingranaggio.', price: 15, img: 'img/s/berretto-edt-logo.jpg', imgs: ['img/s/berretto-edt-logo.jpg', 'img/x/berretto-edt-logo-vero.jpg'], tag: 'Novità' },
+  { id: 'scarpe-edt', guide: 'scarpe', cat: 'wear', name: 'Scarpe EDT', note: 'Sneaker bianche leggere, logo EDT sui lati e il cinghiale vichingo sulla linguetta. Per il dopo-giro, non per il fango.', price: 45, img: 'img/s/scarpe-edt.jpg', imgs: ['img/s/scarpe-edt.jpg', 'img/x/scarpe-edt-lato.jpg', 'img/x/scarpe-edt-piede.jpg', 'img/x/scarpe-edt-piede2.jpg'], sizes: true, tag: 'Novità' },
 
   { id: 'fanqlo-trial-team', guide: 'tee', cat: '4x4', name: 'FAN Q LO Trial Team', note: 'La Q è una gomma tassellata con dentro la Jeep del Trial Team 4x4. Si capisce al volo.', price: 18, img: 'img/x/fanqlo-tee.jpg', imgs: ['img/x/fanqlo-tee.jpg', 'img/x/fanqlo-grafica.jpg'], sizes: true, colors: ['Nera'], tag: 'Novità' },
   { id: 'fanqlo-4x4', guide: 'tee', cat: '4x4', name: 'FAN Q LO 4x4 Off-Road', note: 'Stessa Q a gomma tassellata, ma dentro c’è il cinghiale vichingo del 4x4 Off-Road. Con la birra, ovviamente.', price: 18, img: 'img/x/fanqlo4x4-tee.jpg', imgs: ['img/x/fanqlo4x4-tee.jpg', 'img/x/fanqlo4x4-grafica.jpg'], sizes: true, colors: ['Nera'], tag: 'Novità' },
   { id: 'cappello-4x4', cat: '4x4', name: 'Cappello 4x4 in lana', note: 'Con la patch 4x4 Off Road. In nero o in grigio melange.', price: 12, img: 'img/s/4x4.jpg', imgs: ['img/s/4x4.jpg', 'img/x/cappello-4x4-vero.jpg'], colorImgs: { Nero: 'img/s/4x4.jpg', 'Grigio melange': 'img/x/cappello-4x4-vero.jpg' }, colors: ['Nero', 'Grigio melange'] },
+  { id: 'berretto-4x4-nero', cat: '4x4', name: 'Berretto 4x4 Off-Road nero', note: 'Berretto nero in maglia con risvolto e la patch grande 4x4 Off-Road.', price: 12, img: 'img/s/berretto-4x4-nero.jpg', imgs: ['img/s/berretto-4x4-nero.jpg', 'img/x/berretto-4x4-nero-vero.jpg'], tag: 'Novità' },
+  { id: 'berretto-4x4-pile', cat: '4x4', name: 'Berretto 4x4 in pile verde', note: 'Pile verde militare, caldo e morbido, con la patch 4x4 Off-Road sul risvolto.', price: 15, img: 'img/s/berretto-pile-verde.jpg', imgs: ['img/s/berretto-pile-verde.jpg', 'img/x/berretto-pile-verde-vero.jpg'], tag: 'Novità' },
   { id: 'cintura-4x4', cat: '4x4', name: 'Cintura 4x4 in cuoio', note: 'Cuoio nero con cuciture rosse, grafica 4x4 Off Road e battistrada. Personalizzabile col tuo nome.', price: 70, img: 'img/s/cintura.jpg', pos: '50% 62%', imgs: ['img/s/cintura.jpg', 'img/p/cintura-4x4-cuoio.jpg'], nome: true },
 
   { id: 'kit-5-adesivi', cat: 'small', name: 'Kit 5 adesivi a scelta', note: 'Ne scegli cinque tra quelli da 1 € e ne paghi quattro.', price: 4, img: 'img/s/adesivi.jpg', small: true, pick: 5, tag: 'Offerta' },
