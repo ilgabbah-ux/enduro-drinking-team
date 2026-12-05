@@ -1197,3 +1197,30 @@ html:has(body.xmas) { scroll-padding-top: 112px; }
 .upsell strong { display: block; font-size: .95rem; line-height: 1.2; }
 .upsell span { display: block; font-size: .82rem; opacity: .8; line-height: 1.3; }
 .upsell button { padding: 9px 14px; border: 0; border-radius: 999px; background: var(--birra); color: #0f0d0b; font: 800 .88rem/1 var(--body); cursor: pointer; }
+
+/* ===== v15: sito diviso in pagine (home, shop, team, video, gioca) ===== */
+.pg--sub .top { background: var(--notte); }
+.pg--sub main > section:first-child { padding-top: 120px; }
+@media (min-width: 760px) { .pg--sub main > section:first-child { padding-top: 140px; } }
+.pg--sub main > section.st2:first-child, .pg--sub main > .spots:first-child { padding-top: 96px; }
+.nav a[aria-current="page"] { color: var(--birra); }
+.home-new { padding: 64px 0 40px; background: var(--grain), linear-gradient(180deg, var(--notte), var(--fango)); }
+.home-new__head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+.home-new__head h2 { margin: 0; }
+@media (min-width: 900px) { .home-new .grp__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.porte { padding: 40px 0 80px; background: var(--grain), var(--fango); }
+.porte h2 { margin-top: 0; }
+.porte__grid { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; margin-top: 22px; }
+.porta { position: relative; display: block; min-height: 190px; border-radius: 16px; overflow: hidden; color: var(--carta); text-decoration: none; isolation: isolate; border: 1px solid var(--linea); }
+.porta--big { grid-column: 1 / -1; min-height: 240px; }
+.porta img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .6s ease; }
+.porta::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15,13,11,0) 30%, rgba(15,13,11,.92)); }
+.porta:hover img, .porta:focus-visible img { transform: scale(1.06); }
+.porta__t { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px; display: grid; gap: 4px; }
+.porta__t b { font: 400 1.5rem/1 var(--display); color: var(--birra); }
+.porta__t small { font-size: .88rem; line-height: 1.35; opacity: .9; }
+@media (min-width: 900px) {
+  .porte__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  .porta--big { grid-column: auto; }
+  .porta, .porta--big { min-height: 340px; }
+}

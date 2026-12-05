@@ -2,7 +2,7 @@
 """Rigenera tutto quello che dipende dall'elenco PRODUCTS di app.js:
   - una pagina per prodotto in p/<id>/index.html (con anteprima propria per WhatsApp e Google)
   - le immagini di anteprima 1200x630 in img/og/<id>.jpg
-  - l'elenco prodotti per Google dentro index.html (blocco ld-prodotti)
+  - l'elenco prodotti per Google dentro shop.html (blocco ld-prodotti)
   - sitemap.xml
 Uso, dalla cartella del sito:  python3 strumenti/pagine.py
 Serve node (per leggere app.js) e Pillow (per le immagini)."""
@@ -148,7 +148,7 @@ def page(p):
     <img src="/img/mascotte.png" alt="" width="52" height="41">
     <span>Enduro<br>Drinking Team</span>
   </a>
-  <a class="legal__back" href="/#shop">Tutto lo shop</a>
+  <a class="legal__back" href="/shop.html">Tutto lo shop</a>
 </header>
 <main>
   <article class="prod wrap">
@@ -156,14 +156,14 @@ def page(p):
       {''.join(f'<img src="/{s}" alt="{e(p["name"]) if k == 0 else ""}"{"" if k == 0 else " loading=lazy"}>' for k, s in enumerate(imgs))}
     </div>
     <div>
-      <p class="prod__kick"><a href="/#shop">Shop EDT</a> · {CAT[p['cat']]}</p>
+      <p class="prod__kick"><a href="/shop.html">Shop EDT</a> · {CAT[p['cat']]}</p>
       <h1>{e(p['name'])}</h1>
       <p class="prod__price">{eur(p['price'])}</p>
       <p class="prod__note">{e(p['note'])}</p>
       <ul class="prod__list">
         {''.join(f'<li><b>{k}.</b> {e(v)}</li>' for k, v in li)}
       </ul>
-      <a class="btn btn--beer" href="/#p={p['id']}">Scegli e ordina</a>
+      <a class="btn btn--beer" href="/shop.html#p={p['id']}">Scegli e ordina</a>
     </div>
   </article>
   <section class="prod__more wrap" aria-labelledby="altri">
@@ -190,14 +190,14 @@ for p in P:
 for f in (ROOT / 'img' / 'og').glob('*.jpg'):
     if f.stem not in {p['id'] for p in P}: f.unlink()
 
-idx = ROOT / 'index.html'; s = idx.read_text(encoding='utf-8')
+idx = ROOT / 'shop.html'; s = idx.read_text(encoding='utf-8')
 lst = {"@context": "https://schema.org", "@type": "ItemList", "name": "Shop Enduro Drinking Team",
        "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": ld(p)} for i, p in enumerate(P)]}
 s, n = re.subn(r'(<script type="application/ld\+json" id="ld-prodotti">).*?(</script>)', lambda m: m.group(1) + json.dumps(lst, ensure_ascii=False) + m.group(2), s, flags=re.S)
 assert n == 1
 idx.write_text(s, encoding='utf-8')
 
-urls = [SITE, SITE + 'condizioni.html', SITE + 'privacy.html'] + [url(p) for p in P]
+urls = [SITE, SITE + 'shop.html', SITE + 'team.html', SITE + 'video.html', SITE + 'gioca.html', SITE + 'condizioni.html', SITE + 'privacy.html'] + [url(p) for p in P]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
 # Feed per Google Merchant Center (schede prodotto gratuite su Google Shopping). Il buono regalo resta fuori.

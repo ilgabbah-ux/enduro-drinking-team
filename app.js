@@ -128,6 +128,7 @@ function totals() {
 let activeCat = 'all';
 const inCat = (p, id) => id === 'novita' ? p.tag === 'Novità' : (p.cat === id || (p.also || []).includes(id));
 function renderChips() {
+  if (!$('#chips')) return;
   $('#chips').innerHTML = CATS.map(c => {
     const n = c.id === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => inCat(p, c.id)).length;
     return `<button class="chip" type="button" aria-pressed="${c.id === activeCat}" data-cat="${c.id}">${c.label} <b>${n}</b></button>`;
@@ -165,6 +166,7 @@ function cardHtml(p, i) {
 const NOVITA_TOP = ['scarpe-edt', 'berretto-4x4-pile', 'berretto-4x4-nero', 'berretto-edt-logo'];   // i più nuovi, in testa al gruppo Novità
 const SHORT = { novita: 4, small: 6, wear: matchMedia('(max-width: 759px)').matches ? 6 : 0 };   // nella vista "Tutto" questi gruppi mostrano solo i primi, il resto dietro un pulsante
 function renderGrid() {
+  if (!$('#grid')) return;
   const groups = GROUPS.filter(g => activeCat === 'all' || g.id === activeCat);
   $('#grid').innerHTML = groups.map(g => {
     const list = PRODUCTS.filter(p => inCat(p, g.id));
@@ -503,7 +505,7 @@ function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
   clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), 2600);
 }
-$('#chips').addEventListener('click', e => {
+if ($('#chips')) $('#chips').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if (!b) return;
   activeCat = b.dataset.cat; renderChips(); renderGrid();
   const g = $('#grid'), top = g.getBoundingClientRect().top;
@@ -562,8 +564,7 @@ function natalePhase() {
 }
 function renderNatale() {
   const fase = natalePhase(), box = $('#natale'), bar = $('#natale-bar');
-  if (!box) return;
-  if (!fase) { box.hidden = true; if (bar) bar.hidden = true; document.body.classList.remove('xmas'); return; }
+  if (!fase) { if (box) box.hidden = true; if (bar) bar.hidden = true; document.body.classList.remove('xmas'); return; }
   const g = NATALE_ENTRO.split('-').map(Number);
   const entro = `${g[2]} ${['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'][g[1] - 1]}`;
   const giorni = Math.ceil((new Date(NATALE_ENTRO + 'T23:59:59') - new Date()) / 864e5);
@@ -572,6 +573,7 @@ function renderNatale() {
     : 'Troppo tardi per la spedizione? Il buono regalo arriva via email in 24 ore';
   if (bar) { bar.hidden = false; $('#natale-bar-t').textContent = msg; }
   document.body.classList.add('xmas');
+  if (!box) return;
   box.hidden = false;
   $('#natale-msg').textContent = msg + '.';
   const tabs = $('#natale-tabs'), list = $('#natale-list');
@@ -586,7 +588,14 @@ function renderNatale() {
   tabs.onclick = e => { const b = e.target.closest('[data-t]'); if (b) show(b.dataset.t); };
   show('fino25');
 }
-renderChips(); renderVetrina(); renderGrid(); renderCart(); renderNovita(); renderNatale();
+/* home: le ultime novità */
+function renderHomeNew() {
+  const box = $('#home-new'); if (!box) return;
+  box.innerHTML = NOVITA_TOP.map(byId).filter(Boolean).map(cardHtml).join('');
+}
+/* shop.html#novita-shop apre il filtro Novità */
+if (location.hash === '#novita-shop' && $('#chips')) activeCat = 'novita';
+renderChips(); renderVetrina(); renderGrid(); renderCart(); renderNovita(); renderNatale(); renderHomeNew();
 
 /* header pieno quando si scorre */
 const topBar = $('.top');
